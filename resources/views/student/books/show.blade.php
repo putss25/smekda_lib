@@ -18,12 +18,19 @@
         <div class="grid grid-cols-1 lg:grid-cols-12">
 
             {{-- LEFT: COVER & ACTION --}}
-            <div class="lg:col-span-5 p-10 md:p-16 bg-slate-50/50 flex flex-col items-center border-r border-slate-100">
-                <div class="relative group w-full max-w-[360px]">
-                    <div class="absolute inset-0 bg-orange-600 rounded-[3rem] blur-[80px] opacity-10 group-hover:opacity-20 transition-opacity"></div>
-                    <div class="relative rounded-[2.5rem] overflow-hidden shadow-[0_30px_60px_-15px_rgba(0,0,0,0.3)] transform group-hover:-translate-y-3 transition-all duration-700">
-                        <img src="{{ asset('storage/' . $book->cover) }}" class="w-full h-[520px] object-cover" alt="{{ $book->title }}">
-                        <div class="absolute top-6 right-6 px-5 py-2.5 rounded-2xl shadow-2xl font-black text-[10px] uppercase tracking-widest backdrop-blur-xl border border-white/20 {{ $book->stock > 0 ? 'bg-emerald-500/90 text-white' : 'bg-red-500/90 text-white' }}">
+            <div class="lg:col-span-5 p-6 md:p-10 xl:p-16 bg-slate-50/50 flex flex-col items-center border-b lg:border-b-0 lg:border-r border-slate-100">
+                <div class="relative group w-full max-w-[340px] perspective-1000">
+                    {{-- Soft Floor Shadow --}}
+                    <div class="absolute inset-x-4 -bottom-6 h-12 bg-slate-900/15 blur-xl rounded-[100%] scale-y-50 group-hover:blur-2xl group-hover:scale-y-75 transition-all duration-700 pointer-events-none"></div>
+
+                    {{-- 3D BOOK COVER LARGE --}}
+                    <div class="relative rounded-[6px_20px_20px_6px] shadow-[-15px_15px_30px_rgba(0,0,0,0.15),inset_6px_0_15px_rgba(0,0,0,0.05)] transform group-hover:-translate-y-4 group-hover:-rotate-3 transition-all duration-700 w-full z-10 before:absolute before:inset-0 before:w-[24px] before:bg-gradient-to-r before:from-white/60 before:via-white/0 before:to-black/30 before:rounded-[6px_0_0_6px] before:z-20 after:absolute after:top-[1.5%] after:bottom-[1.5%] after:-right-[8px] after:w-[8px] after:bg-gradient-to-b after:from-[#e5e7eb] after:via-[#ffffff] after:to-[#e5e7eb] after:rounded-[0_6px_6px_0] after:-z-10 after:shadow-[inset_-1px_0_3px_rgba(0,0,0,0.1),2px_2px_5px_rgba(0,0,0,0.15)] ring-1 ring-white/50">
+                        
+                        <div class="w-full h-[400px] sm:h-[450px] lg:h-[480px] overflow-hidden rounded-[6px_20px_20px_6px] bg-slate-100 relative">
+                            <img src="{{ $book->cover ? asset('storage/' . $book->cover) : 'https://via.placeholder.com/300x500' }}" class="w-full h-full object-cover transform transition-transform duration-700 group-hover:scale-105" alt="{{ $book->title }}">
+                        </div>
+
+                        <div class="absolute -top-4 -right-4 px-6 py-3 rounded-2xl shadow-xl font-black text-[10px] uppercase tracking-widest backdrop-blur-md border ring-4 ring-white z-30 {{ $book->stock > 0 ? 'bg-emerald-500 text-white border-emerald-400/50 shadow-emerald-500/30' : 'bg-red-500 text-white border-red-400/50 shadow-red-500/30' }}">
                             {{ $book->stock > 0 ? $book->stock . ' Tersedia' : 'Stok Habis' }}
                         </div>
                     </div>
@@ -71,7 +78,7 @@
             </div>
 
             {{-- RIGHT: CONTENT --}}
-            <div class="lg:col-span-7 p-10 md:p-16 lg:p-20 flex flex-col">
+            <div class="lg:col-span-7 p-6 sm:p-10 md:p-16 lg:p-20 flex flex-col">
                 <div class="mb-12">
                     <div class="flex items-center gap-3 mb-6">
                         <span class="px-5 py-2 rounded-full bg-orange-600 text-white text-[9px] font-black uppercase tracking-[0.2em] shadow-lg shadow-orange-900/20">
@@ -82,7 +89,7 @@
                             {{ $book->averageRating() }} / 5.0
                         </div>
                     </div>
-                    <h1 class="text-5xl md:text-6xl font-black text-slate-900 leading-[1.05] tracking-tighter uppercase italic">{{ $book->title }}</h1>
+                    <h1 class="text-3xl sm:text-4xl lg:text-6xl font-black text-slate-900 leading-[1.05] tracking-tighter uppercase italic">{{ $book->title }}</h1>
                 </div>
 
                 {{-- INFO BUKU (GRID) --}}
@@ -125,7 +132,7 @@
                 @endphp
 
                 @if($hasBorrowed && !$hasReviewed)
-                    <div class="bg-slate-50 p-10 rounded-[3rem] border border-slate-100 shadow-inner mb-12">
+                    <div class="bg-slate-50 p-6 md:p-10 rounded-[3rem] border border-slate-100 shadow-inner mb-12">
                         <h3 class="text-xl font-black text-slate-900 italic uppercase mb-8 flex items-center gap-4">
                             Beri <span class="text-orange-600">Ulasan</span>
                             <div class="h-[2px] flex-1 bg-slate-200"></div>
@@ -136,7 +143,7 @@
                                 @for($i = 5; $i >= 1; $i--)
                                     <input type="radio" name="rating" value="{{ $i }}" id="star{{ $i }}" class="hidden peer" required>
                                     <label for="star{{ $i }}" class="cursor-pointer text-slate-300 peer-checked:text-orange-500 hover:text-orange-400 transition-all transform hover:scale-125">
-                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-10 h-10"><path d="M11.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.007 5.404.433c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.433 2.082-5.006z"/></svg>
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-8 h-8 sm:w-10 sm:h-10"><path d="M11.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.007 5.404.433c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.433 2.082-5.006z"/></svg>
                                     </label>
                                 @endfor
                             </div>
@@ -145,7 +152,7 @@
                         </form>
                     </div>
                 @elseif($hasBorrowed && $hasReviewed)
-                    <div class="bg-emerald-50 p-10 rounded-[3rem] border-2 border-emerald-100 flex items-center gap-6 mb-12">
+                    <div class="bg-emerald-50 p-6 sm:p-10 rounded-[3rem] border-2 border-emerald-100 flex items-center gap-6 mb-12">
                         <div class="w-14 h-14 bg-white rounded-2xl flex items-center justify-center shadow-sm">
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-8 h-8 text-emerald-600"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg>
                         </div>
@@ -155,7 +162,7 @@
                         </div>
                     </div>
                 @else
-                    <div class="bg-orange-50 p-10 rounded-[3rem] border-2 border-dashed border-orange-200 text-center mb-12">
+                    <div class="bg-orange-50 p-6 sm:p-10 rounded-[3rem] border-2 border-dashed border-orange-200 text-center mb-12">
                         <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-sm">
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8 text-orange-600"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" /></svg>
                         </div>
@@ -180,10 +187,10 @@
                     <div class="relative space-y-10 max-w-3xl mx-auto before:absolute before:inset-0 before:ml-6 before:w-0.5 before:-translate-x-px before:bg-gradient-to-b before:from-orange-300 before:via-slate-200 before:to-transparent before:h-full z-0">
                         @forelse($book->reviews as $review)
                             <div class="relative flex items-start group z-10">
-                                <div class="absolute left-0 h-12 w-12 flex items-center justify-center rounded-2xl bg-white border-2 border-orange-100 shadow-sm text-orange-600 font-black text-sm uppercase z-20 group-hover:bg-orange-600 group-hover:text-white transition-all group-hover:scale-110">
+                                <div class="absolute left-0 h-10 w-10 sm:h-12 sm:w-12 flex items-center justify-center rounded-2xl bg-white border-2 border-orange-100 shadow-sm text-orange-600 font-black text-sm uppercase z-20 group-hover:bg-orange-600 group-hover:text-white transition-all group-hover:scale-110">
                                     {{ substr($review->user->name, 0, 1) }}
                                 </div>
-                                <div class="ml-16 flex-1 bg-white p-6 rounded-[2rem] rounded-tl-none border border-slate-100 shadow-sm relative hover:shadow-md transition-all">
+                                <div class="ml-12 sm:ml-16 flex-1 bg-white p-5 sm:p-6 rounded-[2rem] rounded-tl-none border border-slate-100 shadow-sm relative hover:shadow-md transition-all">
                                     <div class="absolute top-0 -left-[9px] w-5 h-5 bg-white border-b border-l border-slate-100 transform skew-x-[20deg]"></div>
 
                                     {{-- TOMBOL LAPOR ULASAN (Muncul kalau bukan ulasan sendiri) --}}
@@ -213,7 +220,7 @@
                                 </div>
                             </div>
                         @empty
-                            <div class="ml-16 py-12 px-8 text-center bg-slate-50 rounded-[2rem] border-2 border-dashed border-slate-200 relative z-10">
+                            <div class="ml-0 sm:ml-16 py-12 px-6 sm:px-8 text-center bg-slate-50 rounded-[2rem] border-2 border-dashed border-slate-200 relative z-10">
                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1" stroke="currentColor" class="w-12 h-12 mx-auto mb-4 text-slate-300"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 8.25h9m-9 3h9m-9 3h3m-6.75 4.125a3 3 0 0 0 3 3h10.5a3 3 0 0 0 3-3v-10.5a3 3 0 0 0-3-3H5.25a3 3 0 0 0-3 3v10.5a3 3 0 0 0 3 3Z" /></svg>
                                 <h3 class="text-xs font-black text-slate-400 uppercase tracking-widest italic">Belum ada ulasan masuk</h3>
                                 <p class="text-[10px] text-slate-400 mt-2">Jadilah yang pertama mengisi timeline ini!</p>
@@ -299,11 +306,11 @@
         </h3>
         <div class="flex overflow-x-auto gap-8 pb-10 no-scrollbar px-4">
             @foreach($recommendations as $rec)
-                <a href="{{ route('books.detail', $rec->id) }}" class="flex-shrink-0 w-44 group">
-                    <div class="relative rounded-[1.5rem] overflow-hidden shadow-lg group-hover:shadow-2xl group-hover:-translate-y-3 transition-all duration-500 aspect-[3/4]">
-                        <img src="{{ asset('storage/' . $rec->cover) }}" class="w-full h-full object-cover">
+                <a href="{{ route('books.detail', $rec->id) }}" class="flex-shrink-0 w-36 sm:w-44 group">
+                    <div class="relative rounded-[4px_12px_12px_4px] shadow-[8px_8px_15px_rgba(0,0,0,0.15)] group-hover:shadow-[10px_10px_20px_rgba(0,0,0,0.2)] group-hover:-translate-y-3 group-hover:-rotate-2 transition-all duration-500 aspect-[3/4] z-10 before:absolute before:inset-0 before:w-[15px] before:bg-gradient-to-r before:from-white/60 before:via-white/0 before:to-black/30 before:rounded-[4px_0_0_4px] before:z-20 after:absolute after:top-[1.5%] after:bottom-[1.5%] after:-right-[5px] after:w-[5px] after:bg-gradient-to-b after:from-[#e5e7eb] after:via-[#ffffff] after:to-[#e5e7eb] after:rounded-[0_3px_3px_0] after:-z-10 after:shadow-[inset_-1px_0_2px_rgba(0,0,0,0.1),1px_1px_3px_rgba(0,0,0,0.15)] ring-1 ring-white">
+                        <img src="{{ $rec->cover ? asset('storage/' . $rec->cover) : 'https://via.placeholder.com/300x400' }}" class="w-full h-full object-cover rounded-[4px_12px_12px_4px]">
                     </div>
-                    <h4 class="mt-4 text-xs font-black text-slate-800 truncate text-center group-hover:text-orange-600 transition-colors uppercase">{{ $rec->title }}</h4>
+                    <h4 class="mt-5 px-2 text-[10px] font-black text-slate-800 truncate text-center group-hover:text-orange-600 transition-colors uppercase tracking-widest">{{ $rec->title }}</h4>
                 </a>
             @endforeach
         </div>

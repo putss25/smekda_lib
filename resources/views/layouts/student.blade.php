@@ -30,7 +30,7 @@
 
    <script>
     document.documentElement.classList.add('preload');
-    if (localStorage.getItem('sidebarStatus') === 'closed') {
+    if (localStorage.getItem('sidebarStatus') === 'closed' || window.innerWidth < 768) {
         document.documentElement.classList.add('sidebar-closed');
     }
     window.addEventListener('load', () => {
@@ -50,7 +50,7 @@
     @endphp
 
     {{-- SIDEBAR DENGAN TAILWIND KETAT --}}
-    <aside id="sidebar" class="w-64 flex flex-col flex-shrink-0 transition-[margin-left] duration-300 z-30 shadow-2xl bg-[#171c24] border-r border-white/5">
+    <aside id="sidebar" class="w-64 absolute md:relative h-full flex flex-col flex-shrink-0 transition-all duration-300 z-40 shadow-2xl bg-[#171c24] border-r border-white/5">
 
       {{-- PROFILE SECTION --}}
       {{-- PROFILE SECTION --}}
@@ -156,7 +156,7 @@
    <div class="flex-1 flex flex-col min-w-[100vw] md:min-w-0 bg-[#FDF8F0] transition-all duration-300 text-slate-900 overflow-hidden">
        <header class="bg-black text-white h-16 flex items-center justify-between px-6 shadow-md z-20 flex-shrink-0">
             <div class="flex items-center gap-4">
-                <button id="sidebarToggle" class="text-white hover:text-orange-500 transition-all transform active:scale-90">
+                <button id="sidebarToggle" class="text-white hover:text-orange-500 transition-all transform active:scale-90 relative z-50">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
                 </button>
                 <h2 class="text-lg font-black tracking-tight uppercase">SMEKDA <span class="text-orange-500 tracking-normal capitalize font-bold">Library</span></h2>

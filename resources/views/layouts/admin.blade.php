@@ -23,8 +23,8 @@
 </style>
 
 <script>
-    // 1. Langsung terapkan class closed jika status di memori adalah 'closed'
-    if (localStorage.getItem('sidebarStatus') === 'closed') {
+    // 1. Langsung terapkan class closed jika status di memori adalah 'closed' atau di layar mobile
+    if (localStorage.getItem('sidebarStatus') === 'closed' || window.innerWidth < 768) {
         document.documentElement.classList.add('sidebar-closed');
     }
 
@@ -44,7 +44,7 @@
 @endphp
 
     {{-- SIDEBAR --}}
-    <aside id="sidebar" class="w-64 bg-[#111827] flex flex-col flex-shrink-0 border-r border-white/5 transition-all duration-300 z-30 shadow-xl">
+    <aside id="sidebar" class="w-64 absolute md:relative h-full bg-[#111827] flex flex-col flex-shrink-0 border-r border-white/5 transition-all duration-300 z-40 shadow-xl">
         <div class="p-8 border-b border-white/5 flex flex-col items-center text-center">
             <div class="relative mb-4 group">
                 <div class="absolute inset-0 bg-orange-500 rounded-2xl blur-lg opacity-10 group-hover:opacity-30 transition-opacity"></div>
@@ -161,7 +161,7 @@
      {{-- HEADER --}}
         <header class="bg-black text-white h-16 flex items-center justify-between px-6 shadow-md z-20 flex-shrink-0">
             <div class="flex items-center gap-4">
-                <button id="sidebarToggle" class="text-white hover:text-orange-500 transition-all transform active:scale-90">
+                <button id="sidebarToggle" class="text-white hover:text-orange-500 transition-all transform active:scale-90 relative z-50">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
                     </svg>

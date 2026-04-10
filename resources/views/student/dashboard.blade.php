@@ -150,23 +150,33 @@
         {{-- GRID 6 KOLOM --}}
         <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-6">
             @foreach($topRatedBooks as $book)
-                <div class="group relative">
-                    <div class="bg-white rounded-[2rem] shadow-lg border border-slate-50 overflow-hidden transition-all duration-500 hover:shadow-2xl">
-                        <div class="relative h-56 sm:h-64 overflow-hidden bg-slate-100 smooth-clip">
-                            <div class="absolute top-4 right-4 z-20 bg-white/90 backdrop-blur-md px-3 py-1.5 rounded-xl shadow-lg flex items-center gap-1">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-3.5 h-3.5 text-amber-500"><path fill-rule="evenodd" d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.007 5.404.433c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.433 2.082-5.006z" clip-rule="evenodd" /></svg>
-                                <span class="text-[10px] font-black text-slate-900">{{ $book->averageRating() }}</span>
+                <div class="group relative h-full">
+                    <div class="bg-white rounded-[2.5rem] p-4 sm:p-5 shadow-xl shadow-slate-200/50 border border-slate-100 flex flex-col h-full transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-amber-900/10 ring-1 ring-white">
+                        
+                        {{-- 3D BOOK COVER --}}
+                        <div class="relative h-48 sm:h-56 w-[80%] mx-auto mb-6 mt-4 rounded-[4px_12px_12px_4px] shadow-[8px_8px_15px_rgba(0,0,0,0.15),inset_4px_0_10px_rgba(0,0,0,0.05)] transition-transform duration-500 group-hover:-rotate-3 group-hover:scale-105 z-10 before:absolute before:inset-0 before:w-[15px] before:bg-gradient-to-r before:from-white/60 before:via-white/0 before:to-black/30 before:rounded-[4px_0_0_4px] before:z-20 after:absolute after:top-[1.5%] after:bottom-[1.5%] after:-right-[5px] after:w-[5px] after:bg-gradient-to-b after:from-[#e5e7eb] after:via-[#ffffff] after:to-[#e5e7eb] after:rounded-[0_3px_3px_0] after:-z-10 after:shadow-[inset_-1px_0_2px_rgba(0,0,0,0.1),1px_1px_3px_rgba(0,0,0,0.15)]">
+                            
+                            {{-- Rating Badge --}}
+                            <div class="absolute -top-3 -right-3 z-30 bg-amber-400 text-slate-900 px-3 py-1.5 rounded-xl text-[10px] font-black flex items-center gap-1 shadow-lg ring-2 ring-white">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-3.5 h-3.5"><path fill-rule="evenodd" d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.007 5.404.433c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.433 2.082-5.006z" clip-rule="evenodd" /></svg>
+                                {{ $book->averageRating() }}
                             </div>
-                            <a href="{{ route('books.detail', $book->id) }}">
+
+                            <a href="{{ route('books.detail', $book->id) }}" class="block w-full h-full rounded-[4px_12px_12px_4px] overflow-hidden bg-slate-100">
                                 <img src="{{ $book->cover ? asset('storage/' . $book->cover) : 'https://via.placeholder.com/300x400' }}"
-                                     class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 transform-gpu smooth-img">
+                                     class="w-full h-full object-cover">
                             </a>
                         </div>
-                        <div class="p-5">
-                            <span class="text-[8px] font-black text-amber-600 uppercase tracking-widest mb-1.5 block italic">{{ $book->category->name ?? 'Umum' }}</span>
-                            <h3 class="font-black text-slate-800 text-sm truncate mb-1 uppercase tracking-tight">{{ $book->title }}</h3>
-                            <p class="text-[9px] font-bold text-slate-400 uppercase mb-4 italic truncate">{{ $book->author }}</p>
-                            <a href="{{ route('books.detail', $book->id) }}" class="block text-center py-2.5 bg-slate-900 text-white text-[9px] font-black uppercase tracking-widest rounded-xl hover:bg-amber-500 transition-all">Lihat Ulasan</a>
+                        
+                        {{-- DETAILS --}}
+                        <div class="px-2 flex-1 flex flex-col text-center">
+                            <span class="text-[9px] font-black text-amber-600 uppercase tracking-widest mb-2 block italic">{{ $book->category->name ?? 'Umum' }}</span>
+                            <h3 class="font-black text-slate-800 text-sm leading-tight mb-2 uppercase">{{ $book->title }}</h3>
+                            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-5 italic truncate">{{ $book->author }}</p>
+                            
+                            <div class="mt-auto pt-4 border-t border-dashed border-slate-100">
+                                <a href="{{ route('books.detail', $book->id) }}" class="block w-full py-3 bg-slate-900 text-white text-[10px] font-black uppercase tracking-[0.2em] rounded-xl hover:bg-amber-500 hover:shadow-lg hover:shadow-amber-500/30 transition-all active:scale-95">Lihat Ulasan</a>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -189,37 +199,43 @@
         {{-- GRID 6 KOLOM --}}
         <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-6">
             @forelse($popularBooks as $book)
-                <div class="group relative">
-                    <div class="bg-white rounded-[2rem] shadow-lg border border-slate-50 overflow-hidden transition-all duration-500 hover:shadow-2xl">
-                        <div class="relative h-56 sm:h-64 block overflow-hidden bg-slate-100 smooth-clip">
+                <div class="group relative h-full">
+                    <div class="bg-white rounded-[2.5rem] p-4 sm:p-5 shadow-xl shadow-slate-200/50 border border-slate-100 flex flex-col h-full transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-blue-900/10 ring-1 ring-white">
+                        
+                        {{-- 3D BOOK COVER --}}
+                        <div class="relative h-48 sm:h-56 w-[80%] mx-auto mb-6 mt-4 rounded-[4px_12px_12px_4px] shadow-[8px_8px_15px_rgba(0,0,0,0.15),inset_4px_0_10px_rgba(0,0,0,0.05)] transition-transform duration-500 group-hover:-rotate-3 group-hover:scale-105 z-10 before:absolute before:inset-0 before:w-[15px] before:bg-gradient-to-r before:from-white/60 before:via-white/0 before:to-black/30 before:rounded-[4px_0_0_4px] before:z-20 after:absolute after:top-[1.5%] after:bottom-[1.5%] after:-right-[5px] after:w-[5px] after:bg-gradient-to-b after:from-[#e5e7eb] after:via-[#ffffff] after:to-[#e5e7eb] after:rounded-[0_3px_3px_0] after:-z-10 after:shadow-[inset_-1px_0_2px_rgba(0,0,0,0.1),1px_1px_3px_rgba(0,0,0,0.15)]">
+                            
+                            {{-- Wishlist Button --}}
                             <button type="button" onclick="toggleWishlist(this, {{ $book->id }})"
-                                    class="absolute top-4 left-4 z-20 w-8 h-8 rounded-lg flex items-center justify-center transition-all shadow-md {{ $book->isWishlistedBy(Auth::user()) ? 'bg-orange-600 text-white' : 'bg-white/80 text-slate-400 backdrop-blur-md hover:text-orange-600' }}">
+                                    class="absolute -top-3 -left-3 z-30 w-9 h-9 rounded-full flex items-center justify-center transition-all shadow-lg ring-2 ring-white {{ $book->isWishlistedBy(Auth::user()) ? 'bg-orange-600 text-white' : 'bg-white text-slate-400 hover:text-orange-600' }}">
                                 <svg xmlns="http://www.w3.org/2000/svg" fill="{{ $book->isWishlistedBy(Auth::user()) ? 'currentColor' : 'none' }}" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
                                 </svg>
                             </button>
-                            <a href="{{ route('books.detail', $book->id) }}">
+
+                            <a href="{{ route('books.detail', $book->id) }}" class="block w-full h-full rounded-[4px_12px_12px_4px] overflow-hidden bg-slate-100">
                                 <img src="{{ $book->cover ? asset('storage/' . $book->cover) : 'https://via.placeholder.com/300x400' }}"
-                                     class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 transform-gpu smooth-img">
+                                     class="w-full h-full object-cover">
                             </a>
-                            <div class="absolute bottom-3 right-3 bg-black/60 backdrop-blur-md px-2 py-1 rounded-md text-[8px] font-black text-white flex items-center gap-1">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-2.5 h-2.5 text-amber-400"><path fill-rule="evenodd" d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.007 5.404.433c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.433 2.082-5.006z" clip-rule="evenodd" /></svg>
+
+                            {{-- Rating Badge --}}
+                            <div class="absolute -bottom-3 -right-3 z-30 bg-amber-400 text-slate-900 px-3 py-1.5 rounded-xl text-[10px] font-black flex items-center gap-1 shadow-lg ring-2 ring-white">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-3.5 h-3.5"><path fill-rule="evenodd" d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.007 5.404.433c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.433 2.082-5.006z" clip-rule="evenodd" /></svg>
                                 {{ $book->averageRating() }}
                             </div>
                         </div>
-                        <div class="p-5">
-                            <span class="text-[8px] font-black text-blue-600 uppercase tracking-widest mb-1.5 block italic">{{ $book->category->name ?? 'Umum' }}</span>
-                            <h3 class="font-black text-slate-800 text-sm truncate mb-1 uppercase">{{ $book->title }}</h3>
-                            <p class="text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-4 italic truncate">{{ $book->author }}</p>
-                            <div class="flex justify-between items-center pt-3 border-t border-slate-50">
-                                <span class="text-[9px] font-black uppercase tracking-tighter {{ $book->stock > 0 ? 'text-emerald-500' : 'text-red-500' }}">
-                                    {{ $book->stock > 0 ? $book->stock . ' Unit' : 'Habis' }}
+
+                        {{-- DETAILS --}}
+                        <div class="px-2 flex-1 flex flex-col text-center">
+                            <span class="text-[9px] font-black text-blue-600 uppercase tracking-widest mb-2 block italic">{{ $book->category->name ?? 'Umum' }}</span>
+                            <h3 class="font-black text-slate-800 text-sm leading-tight mb-2 uppercase">{{ $book->title }}</h3>
+                            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-4 italic truncate">{{ $book->author }}</p>
+                            
+                            <div class="mt-auto flex flex-col pt-4 border-t border-dashed border-slate-100">
+                                <span class="text-[9px] font-black uppercase tracking-tighter mb-3 {{ $book->stock > 0 ? 'text-emerald-500' : 'text-red-500' }}">
+                                    {{ $book->stock > 0 ? 'Tersedia: ' . $book->stock . ' Unit' : 'Stok Habis' }}
                                 </span>
-                                <a href="{{ route('books.detail', $book->id) }}" class="w-8 h-8 rounded-xl bg-slate-900 text-white flex items-center justify-center hover:bg-orange-600 shadow-md active:scale-90 transition-all">
-                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor" class="w-3.5 h-3.5">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
-                                    </svg>
-                                </a>
+                                <a href="{{ route('books.detail', $book->id) }}" class="block w-full py-2.5 bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white text-[10px] font-black uppercase tracking-[0.2em] rounded-xl hover:shadow-lg hover:shadow-blue-500/30 transition-all active:scale-95">Detail</a>
                             </div>
                         </div>
                     </div>
@@ -256,37 +272,43 @@
         {{-- GRID 6 KOLOM --}}
         <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-6">
             @forelse($recentBooks as $book)
-                <div class="group relative">
-                    <div class="bg-white rounded-[2rem] shadow-lg border border-slate-50 overflow-hidden transition-all duration-500 hover:shadow-2xl">
-                        <div class="relative h-56 sm:h-64 block overflow-hidden bg-slate-100 smooth-clip">
+                <div class="group relative h-full">
+                    <div class="bg-white rounded-[2.5rem] p-4 sm:p-5 shadow-xl shadow-slate-200/50 border border-slate-100 flex flex-col h-full transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-emerald-900/10 ring-1 ring-white">
+                        
+                        {{-- 3D BOOK COVER --}}
+                        <div class="relative h-48 sm:h-56 w-[80%] mx-auto mb-6 mt-4 rounded-[4px_12px_12px_4px] shadow-[8px_8px_15px_rgba(0,0,0,0.15),inset_4px_0_10px_rgba(0,0,0,0.05)] transition-transform duration-500 group-hover:-rotate-3 group-hover:scale-105 z-10 before:absolute before:inset-0 before:w-[15px] before:bg-gradient-to-r before:from-white/60 before:via-white/0 before:to-black/30 before:rounded-[4px_0_0_4px] before:z-20 after:absolute after:top-[1.5%] after:bottom-[1.5%] after:-right-[5px] after:w-[5px] after:bg-gradient-to-b after:from-[#e5e7eb] after:via-[#ffffff] after:to-[#e5e7eb] after:rounded-[0_3px_3px_0] after:-z-10 after:shadow-[inset_-1px_0_2px_rgba(0,0,0,0.1),1px_1px_3px_rgba(0,0,0,0.15)]">
+                            
+                            {{-- Wishlist Button --}}
                             <button type="button" onclick="toggleWishlist(this, {{ $book->id }})"
-                                    class="absolute top-4 left-4 z-20 w-8 h-8 rounded-lg flex items-center justify-center transition-all shadow-md {{ $book->isWishlistedBy(Auth::user()) ? 'bg-orange-600 text-white' : 'bg-white/80 text-slate-400 backdrop-blur-md hover:text-orange-600' }}">
+                                    class="absolute -top-3 -left-3 z-30 w-9 h-9 rounded-full flex items-center justify-center transition-all shadow-lg ring-2 ring-white {{ $book->isWishlistedBy(Auth::user()) ? 'bg-orange-600 text-white' : 'bg-white text-slate-400 hover:text-orange-600' }}">
                                 <svg xmlns="http://www.w3.org/2000/svg" fill="{{ $book->isWishlistedBy(Auth::user()) ? 'currentColor' : 'none' }}" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
                                 </svg>
                             </button>
-                            <a href="{{ route('books.detail', $book->id) }}">
+
+                            <a href="{{ route('books.detail', $book->id) }}" class="block w-full h-full rounded-[4px_12px_12px_4px] overflow-hidden bg-slate-100">
                                 <img src="{{ $book->cover ? asset('storage/' . $book->cover) : 'https://via.placeholder.com/300x400' }}"
-                                     class="w-full h-full object-cover transition-all duration-700 group-hover:scale-110 transform-gpu smooth-img">
+                                     class="w-full h-full object-cover">
                             </a>
-                            <div class="absolute bottom-3 right-3 bg-black/60 backdrop-blur-md px-2 py-1 rounded-md text-[8px] font-black text-white flex items-center gap-1">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-2.5 h-2.5 text-amber-400"><path fill-rule="evenodd" d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.007 5.404.433c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.433 2.082-5.006z" clip-rule="evenodd" /></svg>
+
+                            {{-- Rating Badge --}}
+                            <div class="absolute -bottom-3 -right-3 z-30 bg-amber-400 text-slate-900 px-3 py-1.5 rounded-xl text-[10px] font-black flex items-center gap-1 shadow-lg ring-2 ring-white">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-3.5 h-3.5"><path fill-rule="evenodd" d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.007 5.404.433c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.433 2.082-5.006z" clip-rule="evenodd" /></svg>
                                 {{ $book->averageRating() }}
                             </div>
                         </div>
-                        <div class="p-5">
-                            <span class="text-[8px] font-black text-emerald-600 uppercase tracking-widest mb-1.5 block italic">{{ $book->category->name ?? 'Umum' }}</span>
-                            <h3 class="font-black text-slate-800 text-sm truncate mb-1 uppercase tracking-tight">{{ $book->title }}</h3>
-                            <p class="text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-4 italic truncate">{{ $book->author }}</p>
-                            <div class="flex justify-between items-center pt-3 border-t border-slate-50">
-                                <span class="text-[9px] font-black uppercase tracking-tighter {{ $book->stock > 0 ? 'text-emerald-500' : 'text-red-500' }}">
-                                    {{ $book->stock > 0 ? $book->stock . ' Unit' : 'Habis' }}
+
+                        {{-- DETAILS --}}
+                        <div class="px-2 flex-1 flex flex-col text-center">
+                            <span class="text-[9px] font-black text-emerald-600 uppercase tracking-widest mb-2 block italic">{{ $book->category->name ?? 'Umum' }}</span>
+                            <h3 class="font-black text-slate-800 text-sm leading-tight mb-2 uppercase">{{ $book->title }}</h3>
+                            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-4 italic truncate">{{ $book->author }}</p>
+                            
+                            <div class="mt-auto flex flex-col pt-4 border-t border-dashed border-slate-100">
+                                <span class="text-[9px] font-black uppercase tracking-tighter mb-3 {{ $book->stock > 0 ? 'text-emerald-500' : 'text-red-500' }}">
+                                    {{ $book->stock > 0 ? 'Tersedia: ' . $book->stock . ' Unit' : 'Stok Habis' }}
                                 </span>
-                                <a href="{{ route('books.detail', $book->id) }}" class="w-8 h-8 rounded-xl bg-slate-900 text-white flex items-center justify-center hover:bg-orange-600 shadow-md active:scale-90 transition-all">
-                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor" class="w-3.5 h-3.5">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
-                                    </svg>
-                                </a>
+                                <a href="{{ route('books.detail', $book->id) }}" class="block w-full py-2.5 bg-emerald-50 text-emerald-600 hover:bg-emerald-600 hover:text-white text-[10px] font-black uppercase tracking-[0.2em] rounded-xl hover:shadow-lg hover:shadow-emerald-500/30 transition-all active:scale-95">Detail</a>
                             </div>
                         </div>
                     </div>
@@ -315,37 +337,43 @@
         {{-- GRID 6 KOLOM --}}
         <div id="book-grid-container" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-6 mb-16">
             @foreach($allBooks as $book)
-                <div class="group relative">
-                    <div class="bg-white rounded-[2rem] shadow-lg border border-slate-50 overflow-hidden transition-all duration-500 hover:shadow-2xl">
-                        <div class="relative h-56 sm:h-64 block overflow-hidden bg-slate-100 smooth-clip">
+                <div class="group relative h-full">
+                    <div class="bg-white rounded-[2.5rem] p-4 sm:p-5 shadow-xl shadow-slate-200/50 border border-slate-100 flex flex-col h-full transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-orange-900/10 ring-1 ring-white">
+                        
+                        {{-- 3D BOOK COVER --}}
+                        <div class="relative h-48 sm:h-56 w-[80%] mx-auto mb-6 mt-4 rounded-[4px_12px_12px_4px] shadow-[8px_8px_15px_rgba(0,0,0,0.15),inset_4px_0_10px_rgba(0,0,0,0.05)] transition-transform duration-500 group-hover:-rotate-3 group-hover:scale-105 z-10 before:absolute before:inset-0 before:w-[15px] before:bg-gradient-to-r before:from-white/60 before:via-white/0 before:to-black/30 before:rounded-[4px_0_0_4px] before:z-20 after:absolute after:top-[1.5%] after:bottom-[1.5%] after:-right-[5px] after:w-[5px] after:bg-gradient-to-b after:from-[#e5e7eb] after:via-[#ffffff] after:to-[#e5e7eb] after:rounded-[0_3px_3px_0] after:-z-10 after:shadow-[inset_-1px_0_2px_rgba(0,0,0,0.1),1px_1px_3px_rgba(0,0,0,0.15)]">
+                            
+                            {{-- Wishlist Button --}}
                             <button type="button" onclick="toggleWishlist(this, {{ $book->id }})"
-                                    class="absolute top-4 left-4 z-20 w-8 h-8 rounded-lg flex items-center justify-center transition-all shadow-md {{ $book->isWishlistedBy(Auth::user()) ? 'bg-orange-600 text-white' : 'bg-white/80 text-slate-400 backdrop-blur-md hover:text-orange-600' }}">
+                                    class="absolute -top-3 -left-3 z-30 w-9 h-9 rounded-full flex items-center justify-center transition-all shadow-lg ring-2 ring-white {{ $book->isWishlistedBy(Auth::user()) ? 'bg-orange-600 text-white' : 'bg-white text-slate-400 hover:text-orange-600' }}">
                                 <svg xmlns="http://www.w3.org/2000/svg" fill="{{ $book->isWishlistedBy(Auth::user()) ? 'currentColor' : 'none' }}" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
                                 </svg>
                             </button>
-                            <a href="{{ route('books.detail', $book->id) }}">
+
+                            <a href="{{ route('books.detail', $book->id) }}" class="block w-full h-full rounded-[4px_12px_12px_4px] overflow-hidden bg-slate-100">
                                 <img src="{{ $book->cover ? asset('storage/' . $book->cover) : 'https://via.placeholder.com/300x400' }}"
-                                     class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 transform-gpu smooth-img">
+                                     class="w-full h-full object-cover">
                             </a>
-                            <div class="absolute bottom-3 right-3 bg-black/60 backdrop-blur-md px-2 py-1 rounded-md text-[8px] font-black text-white flex items-center gap-1">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-2.5 h-2.5 text-amber-400"><path fill-rule="evenodd" d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.007 5.404.433c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.433 2.082-5.006z" clip-rule="evenodd" /></svg>
+
+                            {{-- Rating Badge --}}
+                            <div class="absolute -bottom-3 -right-3 z-30 bg-amber-400 text-slate-900 px-3 py-1.5 rounded-xl text-[10px] font-black flex items-center gap-1 shadow-lg ring-2 ring-white">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-3.5 h-3.5"><path fill-rule="evenodd" d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.007 5.404.433c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.433 2.082-5.006z" clip-rule="evenodd" /></svg>
                                 {{ $book->averageRating() }}
                             </div>
                         </div>
-                        <div class="p-5">
-                            <span class="text-[8px] font-black text-indigo-600 uppercase tracking-widest mb-1.5 block italic">{{ $book->category->name ?? 'Umum' }}</span>
-                            <h3 class="font-black text-slate-800 text-sm truncate mb-1 uppercase tracking-tight">{{ $book->title }}</h3>
-                            <p class="text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-4 italic">{{ $book->author }}</p>
-                            <div class="flex justify-between items-center pt-3 border-t border-slate-50">
-                                <span class="text-[9px] font-black uppercase tracking-tighter {{ $book->stock > 0 ? 'text-emerald-500' : 'text-red-500' }}">
-                                    {{ $book->stock > 0 ? $book->stock . ' Unit' : 'Habis' }}
+
+                        {{-- DETAILS --}}
+                        <div class="px-2 flex-1 flex flex-col text-center">
+                            <span class="text-[9px] font-black text-indigo-600 uppercase tracking-widest mb-2 block italic">{{ $book->category->name ?? 'Umum' }}</span>
+                            <h3 class="font-black text-slate-800 text-sm leading-tight mb-2 uppercase">{{ $book->title }}</h3>
+                            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-4 italic truncate">{{ $book->author }}</p>
+                            
+                            <div class="mt-auto flex flex-col pt-4 border-t border-dashed border-slate-100">
+                                <span class="text-[9px] font-black uppercase tracking-tighter mb-3 {{ $book->stock > 0 ? 'text-emerald-500' : 'text-red-500' }}">
+                                    {{ $book->stock > 0 ? 'Tersedia: ' . $book->stock . ' Unit' : 'Stok Habis' }}
                                 </span>
-                                <a href="{{ route('books.detail', $book->id) }}" class="w-8 h-8 rounded-xl bg-slate-900 text-white flex items-center justify-center hover:bg-orange-600 shadow-md active:scale-90 transition-all">
-                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor" class="w-3.5 h-3.5">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
-                                    </svg>
-                                </a>
+                                <a href="{{ route('books.detail', $book->id) }}" class="block w-full py-2.5 bg-indigo-50 text-indigo-600 hover:bg-orange-600 hover:text-white text-[10px] font-black uppercase tracking-[0.2em] rounded-xl hover:shadow-lg hover:shadow-orange-500/30 transition-all active:scale-95">Detail Buku</a>
                             </div>
                         </div>
                     </div>
@@ -384,8 +412,8 @@
             .then(data => {
                 const svg = btn.querySelector('svg');
                 if (data.status === 'added') {
-                    btn.classList.replace('bg-white/80', 'bg-orange-600');
-                    btn.classList.replace('text-slate-400', 'text-white');
+                    btn.classList.remove('bg-white', 'text-slate-400', 'hover:text-orange-600', 'bg-white/80');
+                    btn.classList.add('bg-orange-600', 'text-white');
                     svg.setAttribute('fill', 'currentColor');
                     Swal.fire({
                         toast: true, position: 'top-end', icon: 'success',
@@ -393,8 +421,8 @@
                         timer: 2000, background: '#111827', color: '#fff'
                     });
                 } else {
-                    btn.classList.replace('bg-orange-600', 'bg-white/80');
-                    btn.classList.replace('text-white', 'text-slate-400');
+                    btn.classList.remove('bg-orange-600', 'text-white');
+                    btn.classList.add('bg-white', 'text-slate-400', 'hover:text-orange-600');
                     svg.setAttribute('fill', 'none');
                     Swal.fire({
                         toast: true, position: 'top-end', icon: 'info',

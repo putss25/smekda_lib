@@ -56,44 +56,41 @@
             <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-6 mb-16" id="wishlist-grid">
                 @foreach($wishlists as $wish)
                     @php $book = $wish->book; @endphp
-                    <div class="group relative" id="book-card-{{ $book->id }}">
-                        <div class="bg-white rounded-[2.5rem] shadow-xl border border-slate-50 overflow-hidden transition-all duration-500 hover:shadow-2xl">
-                            {{-- FIX: Tinggi gambar disesuaikan agar proporsional di 6 kolom --}}
-                            <div class="relative h-64 md:h-72 block overflow-hidden bg-slate-50 border-b-4 border-slate-50 smooth-clip">
+                    <div class="group relative h-full" id="book-card-{{ $book->id }}">
+                        <div class="bg-white rounded-[2.5rem] p-4 sm:p-5 shadow-xl shadow-slate-200/50 border border-slate-100 flex flex-col h-full transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-orange-900/10 ring-1 ring-white">
+                            
+                            {{-- 3D BOOK COVER --}}
+                            <div class="relative h-56 md:h-64 w-[80%] mx-auto mb-6 mt-4 rounded-[4px_12px_12px_4px] shadow-[8px_8px_15px_rgba(0,0,0,0.15),inset_4px_0_10px_rgba(0,0,0,0.05)] transition-transform duration-500 group-hover:-rotate-3 group-hover:scale-105 z-10 before:absolute before:inset-0 before:w-[15px] before:bg-gradient-to-r before:from-white/60 before:via-white/0 before:to-black/30 before:rounded-[4px_0_0_4px] before:z-20 after:absolute after:top-[1.5%] after:bottom-[1.5%] after:-right-[5px] after:w-[5px] after:bg-gradient-to-b after:from-[#e5e7eb] after:via-[#ffffff] after:to-[#e5e7eb] after:rounded-[0_3px_3px_0] after:-z-10 after:shadow-[inset_-1px_0_2px_rgba(0,0,0,0.1),1px_1px_3px_rgba(0,0,0,0.15)]">
+                                
                                 <button type="button"
                                         onclick="removeFromWishlist(this, {{ $book->id }})"
-                                        class="absolute top-4 left-4 z-20 w-10 h-10 bg-orange-600 text-white rounded-xl flex items-center justify-center transition-all shadow-xl shadow-orange-900/40 hover:bg-slate-900 active:scale-90"
+                                        class="absolute -top-3 -left-3 z-30 w-10 h-10 bg-orange-600 text-white rounded-full flex items-center justify-center transition-all shadow-xl shadow-orange-900/40 hover:bg-slate-900 active:scale-90 ring-2 ring-white"
                                         title="Hapus dari simpanan">
                                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5">
-                                        <path d="M11.645 20.91l-.007-.003-.022-.012a15.247 15.247 0 01-.383-.218 25.18 25.18 0 01-4.244-3.17C4.688 15.36 2.25 12.174 2.25 8.25 2.25 5.322 4.714 3 7.688 3A5.5 5.5 0 0112 5.052 5.5 5.5 0 0116.313 3c2.973 0 5.437 2.322 5.437 5.25 0 3.925-2.438 7.111-4.739 9.256a25.175 25.175 0 01-4.244 3.17 15.247 15.247 0 01-.383.219l-.022.012-.007.004-.003.001a.752.752 0 01-.704 0l-.003-.001z" />
+                                        <path fill-rule="evenodd" d="M16.5 4.478v.227a48.816 48.816 0 013.878.512.75.75 0 11-.256 1.478l-.209-.035-1.005 13.07a3 3 0 01-2.991 2.77H8.084a3 3 0 01-2.991-2.77L4.087 6.66l-.209.035a.75.75 0 01-.256-1.478A48.567 48.567 0 017.5 4.705v-.227c0-1.564 1.213-2.9 2.816-2.951a52.662 52.662 0 013.369 0c1.603.051 2.815 1.387 2.815 2.951zm-6.136-1.452a51.196 51.196 0 013.273 0C14.39 3.05 15 3.684 15 4.478v.113a49.488 49.488 0 00-6 0v-.113c0-.794.609-1.428 1.364-1.452zm-.355 5.945a.75.75 0 10-1.5.058l.347 9a.75.75 0 101.499-.058l-.346-9zm5.48.058a.75.75 0 10-1.498-.058l-.347 9a.75.75 0 001.5.058l.345-9z" clip-rule="evenodd" />
                                     </svg>
                                 </button>
-                                <a href="{{ route('books.detail', $book->id) }}">
+
+                                <a href="{{ route('books.detail', $book->id) }}" class="block w-full h-full rounded-[4px_12px_12px_4px] overflow-hidden bg-slate-100">
                                     <img src="{{ $book->cover ? asset('storage/' . $book->cover) : 'https://via.placeholder.com/300x400' }}"
-                                         class="w-full h-full object-cover transition-all duration-700 group-hover:scale-110 transform-gpu smooth-img">
+                                         class="w-full h-full object-cover">
                                 </a>
-                                <span class="absolute bottom-3 right-3 bg-slate-950/60 backdrop-blur-md text-white text-[8px] font-black px-3 py-1.5 rounded-lg border border-white/20 uppercase tracking-widest">
+
+                                <span class="absolute -bottom-3 -right-3 bg-slate-900 text-white text-[8px] font-black px-3 py-1.5 rounded-xl border border-white/20 uppercase tracking-widest z-30 shadow-lg ring-2 ring-white">
                                     {{ $book->category->name ?? 'Umum' }}
                                 </span>
                             </div>
-                            {{-- FIX: Padding disesuaikan agar teks muat --}}
-                            <div class="p-5">
-                                <h3 class="font-black text-slate-900 text-sm truncate mb-1 group-hover:text-orange-600 transition-colors uppercase tracking-tight">
-                                    {{ $book->title }}
-                                </h3>
-                                <p class="text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-6 italic truncate">
-                                    {{ $book->author }}
-                                </p>
-                                <div class="flex justify-between items-center pt-4 border-t border-slate-50">
-                                    <span class="text-[10px] font-black uppercase tracking-tighter {{ $book->stock > 0 ? 'text-emerald-500' : 'text-red-500' }}">
-                                        {{ $book->stock > 0 ? $book->stock . ' Tersedia' : 'Kosong' }}
+                            
+                            {{-- DETAILS --}}
+                            <div class="px-2 flex-1 flex flex-col text-center">
+                                <h3 class="font-black text-slate-800 text-sm leading-tight mb-2 uppercase">{{ $book->title }}</h3>
+                                <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-4 italic truncate">{{ $book->author }}</p>
+                                
+                                <div class="mt-auto flex flex-col pt-4 border-t border-dashed border-slate-100">
+                                    <span class="text-[9px] font-black uppercase tracking-tighter mb-3 {{ $book->stock > 0 ? 'text-emerald-500' : 'text-red-500' }}">
+                                        {{ $book->stock > 0 ? 'Tersedia: ' . $book->stock . ' Unit' : 'Stok Habis' }}
                                     </span>
-                                    <a href="{{ route('books.detail', $book->id) }}" class="inline-flex items-center gap-1.5 text-[9px] font-black uppercase tracking-widest text-slate-900 hover:text-orange-600 transition-colors">
-                                        Detail
-                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                                        </svg>
-                                    </a>
+                                    <a href="{{ route('books.detail', $book->id) }}" class="block w-full py-2.5 bg-orange-50 text-orange-600 hover:bg-orange-600 hover:text-white text-[10px] font-black uppercase tracking-[0.2em] rounded-xl hover:shadow-lg hover:shadow-orange-500/30 transition-all active:scale-95">Detail Buku</a>
                                 </div>
                             </div>
                         </div>

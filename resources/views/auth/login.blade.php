@@ -6,9 +6,16 @@
     <title>Login - E-Library SMKN 2 Purwakarta</title>
     <link rel="icon" href="{{ asset('images/logo-smekda.png') }}" type="image/png">
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Poppins', sans-serif; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        /* Animasi Background Blobs */
+        @keyframes blob {
+            0% { transform: translate(0px, 0px) scale(1); }
+            33% { transform: translate(30px, -50px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+            100% { transform: translate(0px, 0px) scale(1); }
+        }
         /* Animasi Shake untuk Error */
         @keyframes shake {
             0%, 100% { transform: translateX(0); }
@@ -22,10 +29,15 @@
     <div class="flex flex-1">
 
         {{-- BAGIAN KIRI: FORM LOGIN --}}
-        <div class="flex-1 flex flex-col justify-center px-6 md:px-12 lg:px-24 bg-[#FDF8F0] z-10 relative">
+        <div class="flex-1 flex flex-col justify-center px-6 md:px-12 lg:px-24 bg-[#FDF8F0] z-10 relative overflow-hidden">
+            
+            {{-- Animated Background Blobs --}}
+            <div class="absolute top-0 left-[-10%] w-72 h-72 bg-orange-300 rounded-full mix-blend-multiply filter blur-3xl opacity-40 animate-[blob_7s_infinite] pointer-events-none"></div>
+            <div class="absolute top-[-10%] right-0 w-72 h-72 bg-amber-300 rounded-full mix-blend-multiply filter blur-3xl opacity-40 animate-[blob_7s_infinite_2s] pointer-events-none"></div>
+            <div class="absolute bottom-[-10%] left-20 w-72 h-72 bg-orange-400 rounded-full mix-blend-multiply filter blur-3xl opacity-40 animate-[blob_7s_infinite_4s] pointer-events-none"></div>
 
             {{-- Card Putih Pembungkus Form --}}
-            <div class="max-w-md w-full mx-auto bg-white p-10 md:p-12 rounded-[2.5rem] shadow-[0_20px_60px_-15px_rgba(234,88,12,0.1)] border border-orange-50">
+            <div class="max-w-md w-full mx-auto bg-white/80 backdrop-blur-xl p-10 md:p-12 rounded-[2.5rem] shadow-[0_20px_60px_-15px_rgba(234,88,12,0.15)] border border-white relative z-10 hover:shadow-[0_30px_70px_-15px_rgba(234,88,12,0.2)] transition-shadow duration-500">
 
                 {{-- Header & Logo --}}
                 <div class="mb-10 flex flex-col items-center text-center">
@@ -114,7 +126,8 @@
                     </div>
 
                     {{-- Tombol Submit --}}
-                    <button type="submit" class="w-full py-4 bg-orange-600 text-white rounded-2xl font-black text-xs uppercase tracking-[0.2em] hover:bg-slate-900 transition-all duration-300 shadow-lg shadow-orange-600/30 active:scale-95 group">
+                    <button type="submit" class="relative overflow-hidden w-full py-4 bg-gradient-to-r from-orange-600 to-orange-500 text-white rounded-2xl font-black text-xs uppercase tracking-[0.2em] hover:from-slate-900 hover:to-slate-800 transition-all duration-500 shadow-[0_10px_20px_rgba(234,88,12,0.3)] hover:shadow-[0_15px_25px_rgba(15,23,42,0.4)] active:scale-95 group z-10">
+                        <div class="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-500 -z-10"></div>
                         <span class="inline-block group-hover:translate-x-1 transition-transform">Masuk Sekarang</span>
                     </button>
                 </form>
@@ -133,7 +146,7 @@
         <div class="hidden lg:block lg:flex-1 relative overflow-hidden bg-slate-950">
             {{-- Slide 1 --}}
             <div class="login-slide absolute inset-0 transition-opacity duration-1000 opacity-100">
-                <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&q=80&w=2000"
+                <img src="https://images.pexels.com/photos/256541/pexels-photo-256541.jpeg?auto=compress&cs=tinysrgb&w=2000"
                      class="absolute inset-0 h-full w-full object-cover opacity-40">
                 <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
                 <div class="absolute bottom-20 left-20 right-20">
@@ -149,7 +162,7 @@
 
             {{-- Slide 2 --}}
             <div class="login-slide absolute inset-0 transition-opacity duration-1000 opacity-0">
-                <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&q=80&w=2000"
+                <img src="https://images.pexels.com/photos/1034008/pexels-photo-1034008.jpeg?auto=compress&cs=tinysrgb&w=2000"
                      class="absolute inset-0 h-full w-full object-cover opacity-40">
                 <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
                 <div class="absolute bottom-20 left-20 right-20">
@@ -165,7 +178,7 @@
 
             {{-- Slide 3 --}}
             <div class="login-slide absolute inset-0 transition-opacity duration-1000 opacity-0">
-                <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&q=80&w=2000"
+                <img src="https://images.pexels.com/photos/159711/books-bookstore-book-reading-159711.jpeg?auto=compress&cs=tinysrgb&w=2000"
                      class="absolute inset-0 h-full w-full object-cover opacity-40">
                 <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
                 <div class="absolute bottom-20 left-20 right-20">

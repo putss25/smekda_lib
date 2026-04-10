@@ -53,69 +53,71 @@
     {{-- 2. TABEL DAFTAR KATEGORI --}}
     <div class="lg:col-span-2">
         <div class="bg-white rounded-[2.5rem] shadow-xl border border-slate-100 overflow-hidden">
-            <table class="w-full text-left">
-                <thead class="bg-slate-50 border-b border-slate-100">
-                    <tr>
-                        <th class="py-6 px-8 text-[10px] font-black uppercase tracking-widest text-slate-400">Nama Kategori</th>
-                        <th class="py-6 px-6 text-[10px] font-black uppercase tracking-widest text-slate-400 text-center">Jumlah Buku</th>
-                        <th class="py-6 px-8 text-[10px] font-black uppercase tracking-widest text-slate-400 text-right">Aksi</th>
-                    </tr>
-                </thead>
-                <tbody class="divide-y divide-slate-50">
-                    @forelse($categories as $category)
-                    <tr class="hover:bg-slate-50/50 transition-colors group">
-                        <td class="py-6 px-8">
-                            <div class="flex items-center gap-3">
-                                <div class="w-10 h-10 bg-orange-50 rounded-xl flex items-center justify-center text-orange-600 font-black text-xs">
-                                    {{ strtoupper(substr($category->name, 0, 1)) }}
+            <div class="overflow-x-auto">
+                <table class="w-full text-left">
+                    <thead class="bg-slate-50 border-b border-slate-100">
+                        <tr>
+                            <th class="py-6 px-8 text-[10px] font-black uppercase tracking-widest text-slate-400">Nama Kategori</th>
+                            <th class="py-6 px-6 text-[10px] font-black uppercase tracking-widest text-slate-400 text-center">Jumlah Buku</th>
+                            <th class="py-6 px-8 text-[10px] font-black uppercase tracking-widest text-slate-400 text-right">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-50">
+                        @forelse($categories as $category)
+                        <tr class="hover:bg-slate-50/50 transition-colors group">
+                            <td class="py-6 px-8">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 bg-orange-50 rounded-xl flex items-center justify-center text-orange-600 font-black text-xs">
+                                        {{ strtoupper(substr($category->name, 0, 1)) }}
+                                    </div>
+                                    <div>
+                                        <p class="font-black text-slate-800 text-base leading-tight">{{ $category->name }}</p>
+                                        <p class="text-[10px] text-slate-400 font-bold tracking-widest uppercase mt-1 italic">{{ $category->slug }}</p>
+                                    </div>
                                 </div>
-                                <div>
-                                    <p class="font-black text-slate-800 text-base leading-tight">{{ $category->name }}</p>
-                                    <p class="text-[10px] text-slate-400 font-bold tracking-widest uppercase mt-1 italic">{{ $category->slug }}</p>
+                            </td>
+                            <td class="py-6 px-6 text-center">
+                                <span class="bg-slate-100 text-slate-600 px-3 py-1 rounded-lg text-[10px] font-black">
+                                    {{ $category->books_count }} BUKU
+                                </span>
+                            </td>
+                            <td class="py-6 px-8 text-right">
+                                <div class="flex justify-end gap-2">
+                                    <button type="button"
+                                            onclick="openEditModal({{ $category->id }}, '{{ $category->name }}')"
+                                            class="p-3 text-slate-300 hover:text-orange-500 transition-colors">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                                        </svg>
+                                    </button>
+
+                                    <button type="button" onclick="handleDeleteCategory({{ $category->id }})" class="p-3 text-slate-300 hover:text-red-500 transition-colors">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                        </svg>
+                                    </button>
+
+                                    <form id="delete-category-form-{{ $category->id }}" action="{{ route('admin.categories.destroy', $category->id) }}" method="POST" class="hidden">
+                                        @csrf
+                                        @method('DELETE')
+                                    </form>
                                 </div>
-                            </div>
-                        </td>
-                        <td class="py-6 px-6 text-center">
-                            <span class="bg-slate-100 text-slate-600 px-3 py-1 rounded-lg text-[10px] font-black">
-                                {{ $category->books_count }} BUKU
-                            </span>
-                        </td>
-                        <td class="py-6 px-8 text-right">
-                            <div class="flex justify-end gap-2">
-                                <button type="button"
-                                        onclick="openEditModal({{ $category->id }}, '{{ $category->name }}')"
-                                        class="p-3 text-slate-300 hover:text-orange-500 transition-colors">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-                                    </svg>
-                                </button>
-
-                                <button type="button" onclick="handleDeleteCategory({{ $category->id }})" class="p-3 text-slate-300 hover:text-red-500 transition-colors">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                                    </svg>
-                                </button>
-
-                                <form id="delete-category-form-{{ $category->id }}" action="{{ route('admin.categories.destroy', $category->id) }}" method="POST" class="hidden">
-                                    @csrf
-                                    @method('DELETE')
-                                </form>
-                            </div>
-                        </td>
-                    </tr>
-                    @empty
-                    <tr>
-                        <td colspan="3" class="p-20 text-center">
-                            <div class="text-4xl mb-4">🔍</div>
-                            <h3 class="text-sm font-black text-slate-400 uppercase tracking-widest italic">Kategori tidak ditemukan</h3>
-                            @if(request('search'))
-                                <a href="{{ route('admin.categories.index') }}" class="text-orange-600 text-[10px] font-black uppercase underline mt-2 block">Reset Pencarian</a>
-                            @endif
-                        </td>
-                    </tr>
-                    @endforelse
-                </tbody>
-            </table>
+                            </td>
+                        </tr>
+                        @empty
+                        <tr>
+                            <td colspan="3" class="p-20 text-center">
+                                <div class="text-4xl mb-4">🔍</div>
+                                <h3 class="text-sm font-black text-slate-400 uppercase tracking-widest italic">Kategori tidak ditemukan</h3>
+                                @if(request('search'))
+                                    <a href="{{ route('admin.categories.index') }}" class="text-orange-600 text-[10px] font-black uppercase underline mt-2 block">Reset Pencarian</a>
+                                @endif
+                            </td>
+                        </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
 
             {{-- [TAMBAHAN] PAGINATION LINKS --}}
             <div class="px-8 py-6 bg-slate-50 border-t border-slate-100 pagination-container">

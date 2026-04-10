@@ -6,11 +6,18 @@
     <title>Daftar Akun - E-Library SMKN 2 Purwakarta</title>
     <link rel="icon" href="{{ asset('images/logo-smekda.png') }}" type="image/png">
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Poppins', sans-serif; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        /* Animasi Background Blobs */
+        @keyframes blob {
+            0% { transform: translate(0px, 0px) scale(1); }
+            33% { transform: translate(30px, -50px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+            100% { transform: translate(0px, 0px) scale(1); }
+        }
     </style>
 </head>
 <body class="bg-[#FDF8F0] font-sans antialiased flex h-screen overflow-hidden">
@@ -21,7 +28,7 @@
 
             {{-- Slide 1 --}}
             <div class="register-slide absolute inset-0 transition-opacity duration-1000 opacity-100">
-                <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?q=80&w=2072&auto=format&fit=crop"
+                <img src="https://images.pexels.com/photos/256541/pexels-photo-256541.jpeg?auto=compress&cs=tinysrgb&w=2000"
                      class="absolute inset-0 h-full w-full object-cover opacity-50" alt="Library Study">
                 <div class="absolute inset-0 bg-gradient-to-tr from-orange-600/40 via-transparent to-transparent"></div>
                 <div class="absolute bottom-20 left-20 right-20">
@@ -36,7 +43,7 @@
 
             {{-- Slide 2 --}}
             <div class="register-slide absolute inset-0 transition-opacity duration-1000 opacity-0">
-                <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&q=80&w=2000"
+                <img src="https://images.pexels.com/photos/1034008/pexels-photo-1034008.jpeg?auto=compress&cs=tinysrgb&w=2000"
                      class="absolute inset-0 h-full w-full object-cover opacity-50" alt="Learning">
                 <div class="absolute inset-0 bg-gradient-to-tr from-blue-600/40 via-transparent to-transparent"></div>
                 <div class="absolute bottom-20 left-20 right-20">
@@ -51,7 +58,7 @@
 
             {{-- Slide 3 --}}
             <div class="register-slide absolute inset-0 transition-opacity duration-1000 opacity-0">
-                <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&q=80&w=2000"
+                <img src="https://images.pexels.com/photos/159711/books-bookstore-book-reading-159711.jpeg?auto=compress&cs=tinysrgb&w=2000"
                      class="absolute inset-0 h-full w-full object-cover opacity-50" alt="Books">
                 <div class="absolute inset-0 bg-gradient-to-tr from-emerald-600/40 via-transparent to-transparent"></div>
                 <div class="absolute bottom-20 left-20 right-20">
@@ -73,11 +80,16 @@
         </div>
 
         {{-- BAGIAN KANAN: FORM PENDAFTARAN --}}
-        <div class="flex-1 h-screen overflow-y-auto no-scrollbar bg-[#FDF8F0] z-10">
+        <div class="flex-1 h-screen overflow-y-auto no-scrollbar bg-[#FDF8F0] z-10 relative overflow-hidden">
+        
+            {{-- Animated Background Blobs --}}
+            <div class="absolute top-0 left-[-10%] w-72 h-72 bg-orange-300 rounded-full mix-blend-multiply filter blur-3xl opacity-40 animate-[blob_7s_infinite] pointer-events-none fixed"></div>
+            <div class="absolute top-[-10%] right-0 w-72 h-72 bg-amber-300 rounded-full mix-blend-multiply filter blur-3xl opacity-40 animate-[blob_7s_infinite_2s] pointer-events-none fixed"></div>
+            <div class="absolute bottom-[-10%] left-20 w-72 h-72 bg-orange-400 rounded-full mix-blend-multiply filter blur-3xl opacity-40 animate-[blob_7s_infinite_4s] pointer-events-none fixed"></div>
 
-            <div class="min-h-full grid place-items-center py-10 px-6 md:px-12 lg:px-20">
+            <div class="min-h-[100vh] grid place-items-center py-10 px-6 md:px-12 lg:px-20 relative z-10 w-full">
 
-                <div class="max-w-md w-full bg-white p-8 md:p-10 rounded-[2.5rem] shadow-[0_20px_60px_-15px_rgba(234,88,12,0.1)] border border-orange-50 my-auto">
+                <div class="max-w-md w-full bg-white/80 backdrop-blur-xl p-8 md:p-10 rounded-[2.5rem] shadow-[0_20px_60px_-15px_rgba(234,88,12,0.15)] hover:shadow-[0_30px_70px_-15px_rgba(234,88,12,0.2)] transition-shadow duration-500 border border-white my-auto block">
 
                     {{-- Header & Logo --}}
                     <div class="mb-6 flex flex-col items-center text-center">
@@ -225,7 +237,8 @@
                         </div>
 
                         {{-- Tombol --}}
-                        <button type="submit" class="w-full py-4 mt-6 bg-orange-600 text-white rounded-2xl font-black text-xs uppercase tracking-[0.2em] hover:bg-slate-900 transition-all shadow-lg shadow-orange-600/30 active:scale-95 group">
+                        <button type="submit" class="relative overflow-hidden w-full py-4 mt-6 bg-gradient-to-r from-orange-600 to-orange-500 text-white rounded-2xl font-black text-xs uppercase tracking-[0.2em] hover:from-slate-900 hover:to-slate-800 transition-all duration-500 shadow-[0_10px_20px_rgba(234,88,12,0.3)] hover:shadow-[0_15px_25px_rgba(15,23,42,0.4)] active:scale-95 group z-10">
+                            <div class="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-500 -z-10"></div>
                             <span class="inline-block group-hover:translate-x-1 transition-transform">Daftar Sekarang</span>
                         </button>
                     </form>

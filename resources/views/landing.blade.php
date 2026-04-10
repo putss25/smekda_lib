@@ -10,14 +10,14 @@
     <meta name="keywords" content="E-Library, SMKN 2 Purwakarta, Perpustakaan Digital, SMEKDA">
 
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 
     {{-- Library 3D Tilt Effect --}}
     <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
 
     <style>
-        body { font-family: 'Inter', sans-serif; letter-spacing: -0.01em; background-color: #FAFAF9; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; letter-spacing: -0.01em; background-color: #FAFAF9; }
         html { scroll-behavior: smooth; background-color: #FAFAF9; }
 
         /* FIX: Agar saat klik anchor link, judul section tidak tertutup Navbar */
@@ -214,7 +214,7 @@
                     </div>
                 </div>
 
-                <h1 class="text-5xl md:text-7xl lg:text-[6.5rem] font-[900] leading-[1.05] tracking-tighter text-white mb-6 drop-shadow-2xl text-center" data-aos="zoom-in-up" data-aos-duration="1200" data-aos-delay="100">
+                <h1 class="text-4xl sm:text-5xl md:text-7xl lg:text-[6.5rem] font-[900] leading-[1.05] tracking-tighter text-white mb-6 drop-shadow-2xl text-center" data-aos="zoom-in-up" data-aos-duration="1200" data-aos-delay="100">
                     Eksplorasi Tanpa <br class="hidden md:block">
                     <span class="relative inline-block mt-2">
                         <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 via-amber-300 to-orange-500 animate-gradient-x relative z-10 italic pr-4">Batas.</span>
@@ -235,7 +235,7 @@
                         </div>
                         <input type="text" name="search" id="hero-search-input" value="{{ request('search') }}"
                             placeholder="Cari judul buku, penulis, atau jurusan..."
-                            class="w-full pl-16 pr-36 py-5 md:py-7 rounded-full focus:ring-4 focus:ring-orange-500/10 focus:border-orange-500/50 outline-none transition-all duration-500 text-sm md:text-base font-bold text-white placeholder-white bg-transparent shadow-inner">
+                            class="w-full pl-14 sm:pl-16 pr-32 md:pr-40 py-5 md:py-7 rounded-full focus:ring-4 focus:ring-orange-500/10 focus:border-orange-500/50 outline-none transition-all duration-500 text-xs sm:text-sm md:text-base font-bold text-white placeholder-white bg-transparent shadow-inner">
                         <button type="submit" id="hero-search-btn" class="absolute right-2 md:right-3 top-1/2 -translate-y-1/2 bg-gradient-to-r from-orange-600 to-orange-500 hover:from-orange-500 hover:to-amber-500 text-white px-6 md:px-10 py-3 md:py-5 rounded-full text-[10px] md:text-xs font-black uppercase tracking-widest transition-all duration-300 shadow-[0_10px_20px_rgba(234,88,12,0.4)] active:scale-95 border border-orange-400/50">
                             Temukan
                         </button>
@@ -507,27 +507,34 @@
 
             <div id="book-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 md:gap-10 mt-8">
                 @foreach($latestBooks as $book)
-                <div class="interactive-tilt group bg-white rounded-[1.5rem] md:rounded-[2.5rem] p-3 md:p-5 border border-slate-100 hover:border-orange-200 hover:shadow-[0_40px_80px_-20px_rgba(234,88,12,0.15)] transition-all duration-300 relative" data-aos="zoom-in-up" data-aos-delay="{{ ($loop->index % 4) * 100 }}" data-aos-duration="800">
+                <div class="interactive-tilt group bg-white rounded-[1.5rem] md:rounded-[2.5rem] p-3 md:p-4 border border-slate-100 hover:border-orange-200 hover:shadow-[0_40px_80px_-20px_rgba(234,88,12,0.15)] transition-all duration-300 relative flex flex-col h-full ring-1 ring-white" data-aos="zoom-in-up" data-aos-delay="{{ ($loop->index % 4) * 100 }}" data-aos-duration="800">
                     <div class="absolute inset-0 z-20 cursor-pointer rounded-[1.5rem] md:rounded-[2.5rem]" onclick="requireLogin('{{ addslashes($book->title) }}')"></div>
-                    <div class="aspect-[3/4] rounded-[1rem] md:rounded-[2rem] overflow-hidden bg-slate-50 mb-4 md:mb-6 relative smooth-clip shadow-inner border border-slate-100/50">
+                    
+                    {{-- 3D BOOK COVER --}}
+                    <div class="aspect-[3/4] w-[85%] mx-auto mb-4 md:mb-6 mt-2 md:mt-3 relative rounded-[4px_12px_12px_4px] shadow-[8px_8px_15px_rgba(0,0,0,0.15),inset_4px_0_10px_rgba(0,0,0,0.05)] transition-transform duration-500 group-hover:-rotate-3 group-hover:scale-105 z-10 before:absolute before:inset-0 before:w-[15px] before:bg-gradient-to-r before:from-white/60 before:via-white/0 before:to-black/30 before:rounded-[4px_0_0_4px] before:z-20 after:absolute after:top-[1.5%] after:bottom-[1.5%] after:-right-[5px] after:w-[5px] after:bg-gradient-to-b after:from-[#e5e7eb] after:via-[#ffffff] after:to-[#e5e7eb] after:rounded-[0_3px_3px_0] after:-z-10 after:shadow-[inset_-1px_0_2px_rgba(0,0,0,0.1),1px_1px_3px_rgba(0,0,0,0.15)]">
                         @if($loop->first && !request('search'))
-                            <span class="absolute top-2 left-2 md:top-4 md:left-4 px-2 md:px-3 py-1 md:py-1.5 bg-gradient-to-r from-amber-400 to-orange-500 text-white text-[7px] md:text-[9px] font-black uppercase tracking-widest rounded-full z-10 shadow-[0_5px_15px_rgba(245,158,11,0.4)] border border-white/20 backdrop-blur-sm pointer-events-none">🔥 Favorit</span>
+                            <span class="absolute -top-3 -left-3 md:-top-4 md:-left-4 px-2 md:px-3 py-1 md:py-1.5 bg-gradient-to-r from-amber-400 to-orange-500 text-white text-[7px] md:text-[9px] font-black uppercase tracking-widest rounded-full z-30 shadow-[0_5px_15px_rgba(245,158,11,0.4)] border border-white/40 backdrop-blur-sm pointer-events-none ring-2 ring-white">🔥 Favorit</span>
                         @endif
-                        <span class="absolute top-2 right-2 md:top-4 md:right-4 px-2 md:px-4 py-1 md:py-1.5 bg-white/95 backdrop-blur-md text-{{ $book->stock > 0 ? 'emerald' : 'red' }}-600 text-[7px] md:text-[9px] font-black uppercase tracking-widest rounded-full z-10 shadow-md border border-slate-100 pointer-events-none">{{ $book->stock > 0 ? 'Tersedia' : 'Dipinjam' }}</span>
-                        <img src="{{ $book->cover ? asset('storage/' . $book->cover) : 'https://via.placeholder.com/300x400' }}"
-                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 transform-gpu smooth-img pointer-events-none">
-                        <div class="absolute inset-0 bg-slate-900/40 opacity-0 group-hover:opacity-100 transition-all duration-300 z-10 flex items-center justify-center backdrop-blur-[2px] pointer-events-none">
-                            <span class="bg-gradient-to-r from-orange-600 to-orange-500 text-white font-black text-[8px] md:text-[10px] uppercase tracking-widest px-4 md:px-6 py-2.5 md:py-4 rounded-xl shadow-[0_10px_20px_rgba(234,88,12,0.4)] transform translate-y-8 group-hover:translate-y-0 transition-all duration-300 flex items-center gap-1.5 md:gap-2">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3 md:h-4 md:w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
-                                </svg>
-                                Pinjam
-                            </span>
+                        <span class="absolute -bottom-3 -right-3 md:-bottom-4 md:-right-4 px-2 md:px-3 py-1 md:py-1.5 bg-white backdrop-blur-md text-{{ $book->stock > 0 ? 'emerald' : 'red' }}-600 text-[7px] md:text-[8px] font-black uppercase tracking-widest rounded-full z-30 shadow-lg border border-slate-100 pointer-events-none ring-2 ring-white">{{ $book->stock > 0 ? 'Tersedia' : 'Dipinjam' }}</span>
+                        
+                        <div class="w-full h-full rounded-[4px_12px_12px_4px] overflow-hidden bg-slate-100">
+                            <img src="{{ $book->cover ? asset('storage/' . $book->cover) : 'https://via.placeholder.com/300x400' }}"
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 transform-gpu smooth-img pointer-events-none">
+                            <div class="absolute inset-0 bg-slate-900/40 opacity-0 group-hover:opacity-100 transition-all duration-300 z-10 flex items-center justify-center backdrop-blur-[2px] pointer-events-none">
+                                <span class="bg-gradient-to-r from-orange-600 to-orange-500 text-white font-black text-[8px] md:text-[10px] uppercase tracking-widest px-4 md:px-6 py-2.5 md:py-4 rounded-xl shadow-[0_10px_20px_rgba(234,88,12,0.4)] transform translate-y-8 group-hover:translate-y-0 transition-all duration-300 flex items-center gap-1.5 md:gap-2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3 md:h-4 md:w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                                    </svg>
+                                    Pinjam
+                                </span>
+                            </div>
                         </div>
                     </div>
-                    <div class="px-1 md:px-2 text-center relative z-10 pointer-events-none">
-                        <h3 class="font-[900] text-slate-900 text-sm md:text-lg line-clamp-1 uppercase tracking-tight mb-1 md:mb-2 group-hover:text-orange-600 transition-colors">{{ $book->title }}</h3>
-                        <p class="text-[8px] md:text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em] italic line-clamp-1">{{ $book->category->name ?? 'Umum' }}</p>
+                    
+                    <div class="px-1 md:px-2 text-center relative z-10 pointer-events-none flex-1 flex flex-col justify-end">
+                        <p class="text-[7px] md:text-[9px] font-black text-orange-600 uppercase tracking-widest mb-1 block italic line-clamp-1">{{ $book->category->name ?? 'Umum' }}</p>
+                        <h3 class="font-[900] text-slate-800 text-xs md:text-sm line-clamp-2 uppercase tracking-tight mb-1 group-hover:text-orange-600 transition-colors leading-tight">{{ $book->title }}</h3>
+                        <p class="text-[8px] md:text-[9px] font-bold text-slate-400 uppercase tracking-[0.2em] italic mt-auto">{{ $book->author }}</p>
                     </div>
                 </div>
                 @endforeach
